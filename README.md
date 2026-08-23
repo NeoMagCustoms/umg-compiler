@@ -1,142 +1,50 @@
-# UMG Compiler 
+# UMG Compiler — Legacy compiler-v0
 
-**UMG Compiler** is the canonical reference compiler for  
-**Universal Modular Generation (UMG)**.
+> **STATUS: RETIRED FOR NEW UMG WORK**
+>
+> This repository contains the historical **compiler-v0** generation of Universal Modular Generation.
+> It is preserved for provenance, migration research, and historical comparison.
+>
+> **Current compiler authority:** `https://github.com/NeoMagnetar/umg-compiler-vnext`  
+> **Current qualified version:** `0.1.0-experimental`  
+> **H4-qualified commit:** `c505f9a7f23010574733c8c03c4162af5317a5eb`  
+> **H4-qualified tag:** `compiler-vnext-v0.1.0-experimental-h4-qualified`
 
-It compiles a UMG **Sleeve bundle (JSON)** into a deterministic:
+## Do not use this repository for
 
-- **RuntimeSpec** — the final, ordered cognitive structure  
-- **Trace** — a full explanation of how that structure was derived  
+- new Sleeve development;
+- current compiler-vNext validation;
+- current Studio or MCP semantic authority;
+- new Hermes/OpenClaw integrations;
+- current UMG Website documentation;
+- current UMG library conformance.
 
-This repository is intentionally **headless**.  
-No UI. No framework bindings. No opinionated runtime.
+## Historical use only
 
-It is designed to be used as a **library, CLI, or embedded compiler**.
+This repository remains useful for:
 
----
+- understanding compiler-v0 behavior;
+- legacy Sleeve migration;
+- provenance;
+- historical comparison;
+- archived applications that explicitly depend on compiler-v0.
 
-## What Is UMG?
+Historical compiler-v0 concepts may include Priority-style behavior and other fields that are not current compiler-vNext v0.1 canon.
 
-**Universal Modular Generation (UMG)** is a modular cognitive architecture built from composable **Blocks**.
+Do not silently translate those concepts into vNext semantics.
 
-Blocks are:
-- Atomic units of meaning
-- Explicitly typed by role
-- Preserved through composition
+## Current UMG documentation
 
-Blocks can be composed into:
-- **NeoBlocks**
-- **NeoStacks**
-- **Sleeves**
-
-The compiler is responsible for turning those structures into a single,
-coherent, auditable execution specification.
-
----
-
-## What This Compiler Does
-
-Given a valid **Sleeve JSON** input, the compiler:
-
-1. Normalizes blocks and roles  
-2. Resolves authority and precedence  
-3. Applies priority and ordering rules  
-4. Merges compatible structures  
-5. Emits:
-   - RuntimeSpec
-   - Trace
-
-The output is deterministic and reproducible.
-
-The compiler does **not**:
-- Call LLMs
-- Generate text
-- Execute prompts
-- Perform inference
-
-It only **structures cognition**.
+Current UMG canon and migration documentation is maintained in the current UMG documentation repository, with compiler-vNext as the semantic authority for present Sleeve compilation.
 
 ---
 
-## Installation (Local / Development)
+## Historical compiler-v0 notes
 
-Clone the repository and build:
+The source in this repository is intentionally preserved. Existing code and historical commits should not be rewritten merely to resemble compiler-vNext.
 
-    git clone <repo-url>
-    cd compiler-v0
-    npm install
-    npm run build
-
-Enable the CLI locally:
-
-    npm link
-
-Verify installation:
-
-    umg --help
-
----
-
-## CLI Usage
-
-Compile a Sleeve JSON:
-
-    umg compile --in samples/sleeve.json
-
-Write output to a file:
-
-    umg compile --in samples/sleeve.json --out out/runtime.json
-
-Pretty-print output:
-
-    umg compile --in samples/sleeve.json --pretty
-
-Read from stdin:
-
-    cat samples/sleeve.json | umg compile
-
----
-
-## Programmatic Usage
-
-    import { compileSleeve } from "umg-compiler-v0";
-
-    const result = compileSleeve(sleeveInput, triggerState);
-
-    console.log(result.runtimeSpec);
-    console.log(result.trace);
-
----
-
-## Design Principles
-
-- Deterministic output
-- Explicit ordering and precedence
-- Full traceability
-- No hidden inference
-- No runtime side effects
-- Stable core semantics
-
-Future extensions layer on top **without breaking meaning**.
-
----
-
-## Attribution
-
-**Universal Modular Generation (UMG)**  
-Invented by **Christopher L. Haynes**
-
----
+If an application still depends on this compiler, migrate the application/adapter explicitly rather than changing compiler-vNext to preserve legacy behavior.
 
 ## License
 
-This project is licensed under the **Apache License, Version 2.0**.  
-See the LICENSE file for details.
-
----
-
-## Warranty Disclaimer
-
-This software is provided **“AS IS”**, without warranty of any kind,
-express or implied.  
-Use at your own risk.
+This historical repository remains under its existing Apache License 2.0 terms where applicable. See `LICENSE` for details.
